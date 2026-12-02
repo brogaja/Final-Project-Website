@@ -1,0 +1,141 @@
+/* Shared palette, type, and layout for all seven pages. */
+:root {
+    color-scheme: dark;
+    --background: #0d151a;
+    --panel: #18242b;
+    --paper: #f4f0e7;
+    --muted: #bfcccb;
+    --gold: #f2c478;
+    --line: #3e5056;
+    --link: #addfd3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--paper); background: var(--background); font: 1rem/1.65 Arial, sans-serif; }
+a { color: var(--link); text-underline-offset: .22em; overflow-wrap: anywhere; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid #ffcf77; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip-link { position: absolute; z-index: 4; left: 1rem; top: .75rem; padding: .65rem 1rem; background: #0d151a; }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+.mast { border-bottom: solid 1px var(--line); }
+.mast-inner, main, .footer-inner { width: min(1180px, 92%); margin-inline: auto; }
+.mast-inner, nav, .brand, .section-head, .footer-inner { display: flex; align-items: center; }
+.mast-inner { justify-content: space-between; gap: .5rem 2rem; flex-wrap: wrap; padding: 1rem 0; }
+.brand { gap: .72rem; color: var(--paper); font: bold 1.2rem Georgia, serif; text-decoration: none; }
+.orbit { width: 28px; height: 28px; border: 1px solid var(--gold); border-radius: 50%; display: inline-block; position: relative; transform: rotate(-30deg); }
+.orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 100%; }
+.orbit::before { inset: 7px -5px; border: 1px solid var(--gold); }
+.orbit::after { width: 5px; height: 5px; background: var(--gold); top: 4px; left: 2px; }
+nav { flex-wrap: wrap; gap: .15rem 1rem; }
+nav a { text-decoration: none; font-size: .875rem; padding: .35rem 0; color: var(--muted); }
+nav a[aria-current] { color: var(--gold); box-shadow: 0 1px var(--gold); }
+main { padding: 2.2rem 0 4rem; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.12; }
+h1, h2, .game-card h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
+h1 { font-size: clamp(2.7rem, 5.4vw, 5rem); letter-spacing: -.052em; }
+h2 { font-size: clamp(2rem, 3vw, 2.7rem); letter-spacing: -.04em; }
+h3 { font-size: 1.15rem; }
+p + p { margin-top: 1em; }
+.kicker, .tag { color: var(--gold); font-size: .72rem; font-weight: bold; text-transform: uppercase; letter-spacing: .14em; }
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; background: #14252a; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.hero-copy { padding: clamp(1.5rem, 3.6vw, 3.5rem); align-self: center; }
+.hero .kicker { margin-bottom: 1.2rem; }
+.hero h1 { font-size: clamp(2.65rem, 4.9vw, 4.7rem); }
+.hero em { color: var(--gold); }
+.hero h1 + p { max-width: 37ch; color: #d1dcda; margin: 1.3rem 0 1.6rem; }
+.hero-art { min-height: 310px; position: relative; overflow: hidden; }
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-art figcaption { position: absolute; bottom: 1rem; right: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .hero-art img.slide-in { animation: slide-in .55s ease-in-out both; }
+    .hero-art img.slide-out { animation: slide-out .55s ease-in-out both; }
+}
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slide-out { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.hero-art a { display: inline-block; padding: .25rem .75rem; background: #102128; color: var(--paper); border: 1px solid #758688; border-radius: 3px; text-decoration: none; font-size: .85rem; }
+.action, button { display: inline-block; background: var(--gold); color: #192024; border: 1px solid var(--gold); padding: .65rem 1.05rem; border-radius: 3px; font: bold .95rem/1.4 Arial,sans-serif; text-decoration: none; cursor: pointer; }
+.action:hover, button:hover { background: #ffe0a4; color: #101515; }
+.action span { padding-left: .55rem; }
+#guides, .quiz-section { margin-top: 3.25rem; }
+.section-head { justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.section-head a { font-size: .9rem; }
+.cards, .quiz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.game-card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.card-link { display: block; color: var(--paper); text-decoration: none; }
+.card-link:focus-visible { outline-offset: -4px; }
+.card-link:hover h3 { text-decoration: underline; text-underline-offset: .13em; }
+.card-link img { display: block; width: 100%; aspect-ratio: 2.1; height: auto; object-fit: cover; }
+.card-copy { padding: 1.05rem 1.15rem .45rem; }
+.card-copy h3 { margin-top: .2rem; font-size: 1.7rem; display: flex; justify-content: space-between; }
+.card-copy h3 span { color: var(--gold); font: 1.2rem Arial,sans-serif; }
+.card-summary { color: var(--muted); padding: 0 1.15rem 1.25rem; }
+.quiz-section { border-top: 1px solid var(--line); padding-top: 2rem; }
+.quiz-section > p { margin: .65rem 0 1.2rem; color: var(--muted); }
+form { color: var(--paper); }
+.form-panel, #game-quiz, .notes { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: clamp(1.1rem, 3vw, 2rem); }
+.form-panel { max-width: 44rem; }
+.form-panel p, .form-panel fieldset, .control { margin: 0 0 1.4rem; }
+fieldset { min-width: 0; padding: .8rem 1rem 1rem; border: 1px solid #7b8c90; }
+legend { padding: 0 .35rem; }
+.choice { display: block; padding: .18rem 0; cursor: pointer; }
+input, select, textarea { font: inherit; accent-color: var(--gold); }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { display: block; color: #172229; background-color: #f0f2ed; border: 1px solid #8fa19f; border-radius: 3px; padding: .5rem .6rem; width: 100%; margin-top: .4rem; }
+input[type="radio"],input[type="checkbox"] { width: 1rem; height: 1rem; }
+input[type="number"] { max-width: 10rem; }
+textarea { resize: vertical; }
+.quiz-grid p { margin: 0 0 1.1rem; }
+.quiz-grid label { display: block; }
+.answer-feedback, .form-result { display: block; }
+.form-result, .result { overflow-wrap: anywhere; }
+.answer-feedback:not(:empty), .form-result:not(:empty), .result:not(:empty) { margin: .75rem 0; }
+button.secondary, button[type="reset"] { background: transparent; color: var(--paper); border-color: #9aabac; }
+.result:not(:empty) { padding: 1rem 0 0; border-top: 1px solid var(--line); }
+.result ul { margin-bottom: 0; }
+.page-head, .guide-head { margin: .75rem 0 1.75rem; }
+.page-head .kicker, .guide-head .kicker { margin-bottom: .65rem; }
+.intro { color: var(--muted); font-size: 1.12rem; max-width: 60ch; margin-top: .8rem; }
+.guide-art img { display: block; width: 100%; height: auto; max-height: 490px; object-fit: cover; border-radius: 4px; }
+.guide-art figcaption { text-align: right; font-size: .8rem; margin-top: .35rem; }
+.guide-layout { display: grid; grid-template-columns: 1.8fr 1fr; align-items: start; gap: clamp(1.5rem, 4vw, 3.75rem); margin-top: 2rem; }
+.reading { max-width: 70ch; }
+.reading h2, .notes h2 { margin-bottom: 1rem; }
+.notes h2 { font-size: 1.65rem; }
+.notes h3, .media h3 { margin: 1.5rem 0 .5rem; }
+ul { padding-left: 1.35em; }
+.about section, .media, .more { margin-top: 2rem; }
+.about > img { margin-top: 2rem; }
+video, audio { display: block; max-width: 100%; margin: 1rem 0; }
+video { width: 100%; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); }
+.footer-inner { justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; font-size: .85rem; }
+.footer-inner span:first-child { font: 1.1rem Georgia,serif; color: var(--paper); }
+@media (max-width: 740px) {
+    main { padding-top: 1.2rem; }
+    .hero, .cards, .quiz-grid, .guide-layout { grid-template-columns: 1fr; }
+    .hero-art { min-height: 0; aspect-ratio: 2; }
+    .mast-inner { display: block; }
+    nav { margin-top: .85rem; gap: .15rem .85rem; }
+    .cards { gap: 1rem; }
+    .section-head { flex-wrap: wrap; }
+    .guide-layout { gap: 1.5rem; }
+    .hero-copy { padding: 1.5rem; }
+    .hero h1 { font-size: clamp(2.6rem, 9vw, 4rem); }
+    .quiz-grid { gap: 0; }
+    #guides, .quiz-section { margin-top: 2rem; }
+}
+
+/* Each question compares the same part of play across the three games. */
+.compare-topic { border-top: 1px solid var(--line); }
+.compare-topic:last-child { border-bottom: 1px solid var(--line); }
+.compare-topic summary { padding: 1.25rem .35rem; cursor: pointer; color: var(--gold); }
+.compare-topic summary h2 { display: inline; margin-left: .35rem; font-size: clamp(1.35rem, 3vw, 1.85rem); color: var(--paper); }
+.compare-topic summary:hover h2 { color: var(--gold); }
+.compare-grid { margin: 0 0 1.5rem; }
+.compare-card { min-width: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
+.compare-card img { display: block; width: 100%; height: auto; aspect-ratio: 2.5; object-fit: cover; }
+.compare-copy { padding: 1.1rem; }
+.compare-copy h3 { font: normal 1.6rem/1.2 Georgia, serif; }
+.compare-copy h3 a { color: var(--paper); text-decoration-color: #789890; }
+.compare-copy .angle { margin: .9rem 0 .3rem; font-weight: bold; color: var(--gold); }
+.compare-copy .angle + p { margin: 0; color: var(--muted); }

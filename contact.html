@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback | Hidden Knowledge</title>
+    <link rel="icon" href="images/star.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="mast">
+        <div class="mast-inner">
+            <a class="brand" href="index.html"><span class="orbit" aria-hidden="true"></span>Hidden Knowledge</a>
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="outerWilds.html">Outer Wilds</a>
+                <a href="tunic.html">Tunic</a>
+                <a href="animalWell.html">Animal Well</a>
+                <a href="finder.html">Compare games</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" aria-current="page">Feedback</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<header class="page-head"><p class="kicker">Game feedback</p><h1>What did you discover?</h1>
+<p class="intro">Make a local preview of your feedback. Use sample details. The form checks your entries in this tab and sends nothing.</p></header>
+<noscript><p>Enable JavaScript to preview feedback.</p></noscript><form class="form-panel" id="feedback-form" method="POST" hidden>
+            <p>
+                <label for="name">Display name (required)</label><br>
+                <input type="text" id="name" name="name" required>
+            </p>
+
+            <p>
+                <label for="email">Sample email (required)</label><br>
+                <input type="email" id="email" name="email" placeholder="player@example.com" required>
+            </p>
+
+            <p>
+                <label for="player-name">Player name (3-16 letters or numbers)</label><br>
+                <input type="text" id="player-name" name="player-name"
+                    pattern="[A-Za-z0-9]{3,16}" title="Use 3 to 16 letters or numbers, with no spaces.">
+            </p>
+
+            <p>
+                <label for="hours">About how many hours do you play games each week?</label><br>
+                <input type="number" id="hours" name="hours" min="0" max="168">
+            </p>
+
+            <p>
+                <label for="favorite-game">Favorite game (required)</label><br>
+                <select required id="favorite-game" name="favorite-game">
+                    <option value="">Select a game...</option>
+                    <option value="outer-wilds">Outer Wilds</option>
+                    <option value="tunic">Tunic</option>
+                    <option value="animal-well">Animal Well</option>
+                    <option value="other">Another game</option>
+                </select>
+            </p>
+
+            <fieldset>
+                <legend>Which of these games have you played?</legend>
+                <input type="checkbox" id="played-outer-wilds" name="games-played" value="outer-wilds">
+                <label for="played-outer-wilds">Outer Wilds</label><br>
+
+                <input type="checkbox" id="played-tunic" name="games-played" value="tunic">
+                <label for="played-tunic">Tunic</label><br>
+
+                <input type="checkbox" id="played-animal-well" name="games-played" value="animal-well">
+                <label for="played-animal-well">Animal Well</label>
+            </fieldset>
+
+            <p>
+                <label for="comments">What do you like about discovering secrets in games? Please avoid spoilers.</label><br>
+                <textarea id="comments" name="comments" rows="5" cols="40"></textarea>
+            </p>
+
+            <p>
+                <button type="submit">Preview my feedback</button>
+                <button type="reset">Reset</button>
+            </p>
+            <p class="form-result" id="feedback-status" role="status"></p>
+        </form>
+    </main>
+    <footer><div class="footer-inner"><span>Hidden Knowledge</span><span>Created by Jack Brogan · CSIS 1570</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Games with hidden mechanics | Hidden Knowledge</title>
+    <link rel="icon" href="images/star.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="mast">
+        <div class="mast-inner">
+            <a class="brand" href="index.html"><span class="orbit" aria-hidden="true"></span>Hidden Knowledge</a>
+            <nav aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="outerWilds.html">Outer Wilds</a>
+                <a href="tunic.html">Tunic</a>
+                <a href="animalWell.html">Animal Well</a>
+                <a href="finder.html">Compare games</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Feedback</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+<section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+        <p class="kicker">A spoiler-light game guide</p>
+        <h1 id="home-title">Games with<br><em>hidden mechanics</em></h1>
+        <p>In some games, a clue can open a door you’ve walked past a dozen times. Explore three games where what you learn changes what you can do.</p>
+        <a class="action" href="#guides">Explore the games <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="hero-art">
+        <img src="images/slideshow/outer-wilds.png" alt="An astronaut sits on a spacecraft overlooking a fractured planet, a passing comet, and a distant campfire." width="2232" height="2160" data-guide="outerWilds.html" data-name="Outer Wilds">
+        <img src="images/slideshow/tunic.webp" alt="A fox stands on a narrow wooden bridge over blue water beside a pink tree." width="1600" height="900" data-guide="tunic.html" data-name="Tunic" hidden>
+        <img src="images/slideshow/animal-well.webp" alt="A pale cat and a blue ghostly face with glowing eyes loom in a dark purple cavern." width="1200" height="1200" data-guide="animalWell.html" data-name="Animal Well" hidden>
+        <figcaption>
+            <a href="outerWilds.html"><span class="featured-game">Outer Wilds</span> <span aria-hidden="true">↗</span></a>
+        </figcaption>
+    </figure>
+</section>
+<section id="guides" aria-labelledby="guides-heading">
+    <div class="section-head"><h2 id="guides-heading">The game guides</h2><a href="finder.html">Compare games <span aria-hidden="true">→</span></a></div>
+    <div class="cards"><article class="game-card">
+        <a class="card-link" href="outerWilds.html"><img src="images/outerWilds.jpg" alt="" width="1920" height="1080">
+            <div class="card-copy"><p class="tag">Space exploration</p><h3>Outer Wilds <span aria-hidden="true">↗</span></h3></div>
+        </a>
+        <p class="card-summary">Follow a clue from one planet to the next in a solar system caught in a time loop.</p>
+    </article>
+<article class="game-card">
+        <a class="card-link" href="tunic.html"><img src="images/tunic.jpg" alt="" width="1920" height="1080">
+            <div class="card-copy"><p class="tag">Manual puzzles</p><h3>Tunic <span aria-hidden="true">↗</span></h3></div>
+        </a>
+        <p class="card-summary">Piece together a field manual whose diagrams can change the way you see a familiar path.</p>
+    </article>
+<article class="game-card">
+        <a class="card-link" href="animalWell.html"><img src="images/animalWell.jpg" alt="" width="1200" height="630">
+            <div class="card-copy"><p class="tag">Environmental puzzles</p><h3>Animal Well <span aria-hidden="true">↗</span></h3></div>
+        </a>
+        <p class="card-summary">Experiment with ordinary toys in a dark well full of creatures, hidden passages, and strange machinery.</p>
+    </article></div>
+</section>
+<section class="quiz-section" aria-labelledby="quiz-heading">
+            <h2 id="quiz-heading">Hidden Knowledge Quiz</h2>
+            <p>Pick one answer for each game, then check your score. No spoilers.</p>
+            <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+            <form id="game-quiz" hidden><div class="quiz-grid">
+                <p>
+                    <label for="outer-wilds-answer">What keeps repeating in Outer Wilds?</label>
+                    <select id="outer-wilds-answer" required aria-describedby="outer-wilds-feedback">
+                        <option value="">Choose an answer</option>
+                        <option value="loop">A time loop</option>
+                        <option value="race">A spaceship race</option>
+                        <option value="dream">A dream</option>
+                    </select>
+                    <span id="outer-wilds-feedback" class="answer-feedback"></span>
+                </p>
+                <p>
+                    <label for="tunic-answer">What do you collect one page at a time in Tunic?</label>
+                    <select id="tunic-answer" required aria-describedby="tunic-feedback">
+                        <option value="">Choose an answer</option>
+                        <option value="journal">A travel journal</option>
+                        <option value="manual">An instruction manual</option>
+                        <option value="spellbook">A spellbook</option>
+                    </select>
+                    <span id="tunic-feedback" class="answer-feedback"></span>
+                </p>
+                <p>
+                    <label for="animal-well-answer">Which of these items can you find in Animal Well?</label>
+                    <select id="animal-well-answer" required aria-describedby="animal-well-feedback">
+                        <option value="">Choose an answer</option>
+                        <option value="telescope">A telescope</option>
+                        <option value="paintbrush">A paintbrush</option>
+                        <option value="wand">A bubble wand</option>
+                    </select>
+                    <span id="animal-well-feedback" class="answer-feedback"></span>
+                </p>
+                </div><button type="submit">Check My Answers</button>
+                <p class="form-result" id="quiz-score" role="status"></p>
+            </form>
+        </section>
+    </main>
+    <footer><div class="footer-inner"><span>Hidden Knowledge</span><span>Created by Jack Brogan · CSIS 1570</span></div></footer>
+</body>
+</html>
